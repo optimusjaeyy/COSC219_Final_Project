@@ -38,7 +38,7 @@ header.site-header{
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 40rem;
+    gap: 40vw;
 
     /* position: sticky;
     top: 0;
@@ -62,7 +62,7 @@ header.site-header{
 
     margin: 0;
 
-    text-shadow: 0 0 5px #048661, 0 0 15px #c2f3e8, 0 0 25px #048661;
+    text-shadow: 0 0 5px #048661, 0 0 15px #c2f3e8, 0 0 25px #048661;    
     text-align: center;
     color: #bceddb;
 }
@@ -155,35 +155,40 @@ nav{
     font-size: 1.5em;
 }
 
-.search-specs{
+#search-specs{
     display: flex;
     justify-content: space-between;
     align-items: stretch;
     gap: 1rem;
 }
 
-#filter-toggle{
-    background-color: transparent;
-    border-color: transparent;
-    padding: 0.25rem;
-}
-#filter-toggle:hover{
-    box-shadow: 0 0 5px var(--currentFocus), 0 0 15px #88f1f3, 0 0 25px var(--currentFocus);
-}
 
-#funnel{
-    height: 0.9rem;
-}
+    /*================== FILTER STUFF ==================*/
+    [id$="-filter"]{
+        font-family: 'Geist Pixel', sans-serif;
+    }
+    #filter-toggle{
+        background-color: transparent;
+        border-color: transparent;
+        padding: 0.25rem;
+    }
+    #filter-toggle:hover{
+        box-shadow: 0 0 5px var(--currentFocus), 0 0 15px #88f1f3, 0 0 25px var(--currentFocus);
+    }
 
-#submit-button{
-    align-items: stretch;
-    font-family: 'Geist Pixel', sans-serif;
-}
-#submit-button:hover{
-    background-color: #38cee5;
-    box-shadow: 0 0 5px #0cefef, 0 0 15px #dcedf0, 0 0 25px #0cefef;
-    font-weight: bolder;
-}
+    #funnel{
+        height: 0.9rem;
+    }
+
+    #submit-button{
+        align-items: stretch;
+        font-family: 'Geist Pixel', sans-serif;
+    }
+    #submit-button:hover{
+        background-color: #38cee5;
+        box-shadow: 0 0 5px #0cefef, 0 0 15px #dcedf0, 0 0 25px #0cefef;
+        font-weight: bolder;
+    }
 
 /*================== BODY ==================*/
 
@@ -214,7 +219,7 @@ body {
 .container {
     width: 85vw;
     align-self: center;
-    background-color: #3e3e3e3d;
+    background-color: #3e3e3e3e;
     color: rgb(242, 242, 242);
     padding: 2vw 4vw;
     border-radius: 8px;
@@ -272,7 +277,7 @@ body {
         font-size: 0.9rem;
 
         text-align: center;
-        text-shadow: 0 0 5px #6304a1, 0 0 15px #f0dce3;
+        text-shadow: 0 0 5px #6304a1, 0 0 10px #f0dce3,  0 0 15px #6304a1;
     }
     .card-title a{
         min-height: 3em;
@@ -325,13 +330,96 @@ dl{
 dl dd{
     padding-bottom: 1.5vw;
 }
+dl dt{
+    text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486;
+}
 
 
 /*================== SHELF STUFF ==================*/
+#shelves{
+    width: 80%;
+    min-width: 0;
+}
 .shelf-list{
     display: flex;
     gap: 1rem;
+
+    overflow-x: auto;
+    list-style: none;
+    padding: 0 0 0 0.5rem;
+    scroll-snap-type: x mandatory;
 }
+.shelf-item{
+    display: flex;
+    gap: 0.5rem;
+
+    flex: 0 0 10rem;
+    scroll-snap-align: start;
+    flex-direction: column;
+    align-items: center;
+}
+.shelf-item a{
+    display: flex;
+    gap: 0.5rem;
+    flex-direction: column;
+
+    color: #89b8d8;
+    text-decoration: none;
+}
+.shelf-item img{
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 5px;
+}
+.shelf-item span{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    min-height: 3.2em;
+    text-align: center;
+} 
+
+.remove-button{
+    font-family: 'Geist Pixel', sans-serif;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+
+    color: white;
+    background-color: #7c3aad;
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+.remove-button:hover{
+    background-color: #a668ed;
+    box-shadow: 0 0 5px #a222bf, 0 0 15px #ecdcf0, 0 0 25px #a212c6;
+}
+.remove-button:focus-visible{
+    outline: 3px solid var(--currentFocus);
+    outline-offset: 2px;
+}
+
+
+    /*================== SHELF ANIMATION STUFF ==================*/
+
+    @supports(animation-timeline: view()){
+        @keyframes pop-in{
+            from{ opacity: 0.45; transform: scale(0.75);}
+            to  { opacity: 1; transform: scale(1);}
+        }
+        .shelf-item{
+            animation: pop-in linear both;
+            animation-timeline: view(inline);
+            animation-range: entry 0% entry 100%;
+        }
+    }
+    @media(prefers-reduced-motion: reduce){
+        .shelf-item{ animation: none;}
+    }
 
 /*================== FOOTER ==================*/
 footer{
