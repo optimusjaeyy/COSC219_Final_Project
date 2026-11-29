@@ -25,72 +25,84 @@
 
         <div class="detail-layout">
           <!-- desired outcome: cover on the left, 
-             score up to genre on the right of cover -->
+            score up to genre on the right of cover -->
 
-          <img id="detail-cover" alt="" />
-          <dl>
-            <!-- description list - container -->
-            <dt>Score</dt>
-            <!-- decription term - label -->
-            <dd id="detail-score"></dd>
-            <!-- description detail - value that belongs to a term -->
-            <dt>Original Language</dt>
-            <dd id="detail-language"></dd>
-            <dt>Author</dt>
-            <dd id="detail-author"></dd>
-            <dt>Status</dt>
-            <dd id="detail-status"></dd>
-            <dt>Chapters</dt>
-            <dd id="detail-chapters"></dd>
-            <dt>Genres</dt>
-            <dd id="detail-genres"></dd>
-          </dl>
-        </div>
+          <div class="detail-main panel">
+            <!--vv -->
 
-        <!-- Shelf status dropdown -->
-        <section id="shelf-section" hidden>
-          <h3>Your shelf</h3>
-          <label for="shelf-select">Save to shelf</label>
-          <select id="shelf-select"></select>
-          <p id="shelf-status" role="status"></p>
-        </section>
+            <img id="detail-cover" alt="" />
 
-        <!-- Review and Rating section -->
-        <section id="review-section" hidden>
-          <h3>Rating and comment</h3>
-          <form id="review-form">
-            <fieldset>
-              <legend>Your rating (1 = poor, 5 = great)</legend>
+            <div class="detail-info">
+              <dl>
+                <!-- description list - container -->
+                <dt>Score</dt>
+                <!-- decription term - label -->
+                <dd id="detail-score"></dd>
+                <!-- description detail - value that belongs to a term -->
+                <dt>Original Language</dt>
+                <dd id="detail-language"></dd>
+                <dt>Author</dt>
+                <dd id="detail-author"></dd>
+                <dt>Status</dt>
+                <dd id="detail-status"></dd>
+                <dt>Chapters</dt>
+                <dd id="detail-chapters"></dd>
+                <dt>Genres</dt>
+                <dd id="detail-genres"></dd>
+              </dl>
+              <!-- Shelf status dropdown -->
+              <section id="shelf-section" hidden>
+                <h3>Your shelf</h3>
+                <label for="shelf-select">Save to shelf</label>
+                <select id="shelf-select"></select>
+                <p id="shelf-status" role="status"></p>
+              </section>
+            </div>
+          </div>
+          <!-- ^^ for main panel-->
 
-              <label for="rating-1">1</label>
-              <input type="radio" name="rating" value="1" id="rating-1" />
+          <aside class="detail-side panel">
+            <!-- Review and Rating section -->
+            <section id="review-section" hidden>
+              <h3>Rating and comment</h3>
+              <form id="review-form">
+                <fieldset>
+                  <legend>Your rating (1 = poor, 5 = great)</legend>
 
-              <label for="rating-2">2</label>
-              <input type="radio" name="rating" value="2" id="rating-2" />
+                  <label for="rating-1">1</label>
+                  <input type="radio" name="rating" value="1" id="rating-1" />
 
-              <label for="rating-3">3</label>
-              <input type="radio" name="rating" value="3" id="rating-3" />
+                  <label for="rating-2">2</label>
+                  <input type="radio" name="rating" value="2" id="rating-2" />
 
-              <label for="rating-4">4</label>
-              <input type="radio" name="rating" value="4" id="rating-4" />
+                  <label for="rating-3">3</label>
+                  <input type="radio" name="rating" value="3" id="rating-3" />
 
-              <label for="rating-5">5</label>
-              <input type="radio" name="rating" value="5" id="rating-5" />
-            </fieldset>
+                  <label for="rating-4">4</label>
+                  <input type="radio" name="rating" value="4" id="rating-4" />
 
-            <label for="review-comment">Comment</label>
-            <textarea id="review-comment" maxlength="500" rows="4"></textarea>
+                  <label for="rating-5">5</label>
+                  <input type="radio" name="rating" value="5" id="rating-5" />
+                </fieldset>
 
-            <button type="submit">Save review</button>
-            <button type="button" id="delete-review">Delete review</button>
-          </form>
-          <p id="review-status" role="status"></p>
-        </section>
+                <label for="review-comment">Comment</label>
+                <textarea
+                  id="review-comment"
+                  maxlength="500"
+                  rows="4"
+                ></textarea>
 
-        <div id="review-display" hidden>
-          <h4>Your saved review</h4>
-          <p id="review-display-rating"></p>
-          <p id="review-display-comment"></p>
+                <button type="submit">Save review</button>
+                <button type="button" id="delete-review">Delete review</button>
+              </form>
+              <p id="review-status" role="status"></p>
+            </section>
+            <div id="review-display" hidden>
+              <h4>Your saved review</h4>
+              <p id="review-display-rating"></p>
+              <p id="review-display-comment"></p>
+            </div>
+          </aside>
         </div>
 
         <h3>Description</h3>

@@ -67,17 +67,6 @@ header.site-header{
     color: #bceddb;
 }
 
-/* #subheader-text {
-    font-family: 'Bitcount Prop Double', monospace;
-    font-size: 2em;
-    text-shadow: 0 0 5px #6304a1, 0 0 15px #f0dce3, 0 0 25px #940cef;
-    text-align: center;
-    color: #fff4f8;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-} */
-
-
 
 
 /*================== SCROLL ANIMATION ==================*/
@@ -241,12 +230,8 @@ body {
     padding: 0;
     margin: 0;
 }
-#results-heading{
-    margin-bottom: 0.5rem;
-}
-#status{
-    margin-top: 0.5rem;
-}
+#results-heading{   margin-bottom: 0.5rem; }
+#status{    margin-top: 0.5rem; }
 
 @media (min-width: 38rem) {
     #results { grid-template-columns: repeat(3, 1fr); }
@@ -312,28 +297,43 @@ body {
 }
 
 /*================== DETAIL STUFF ==================*/
+#detail{ width: 100%;}
+
+.detail-info, .detail-side, .detail-main{ min-width: 0; }
 
 .detail-layout{
     display: grid;
-    grid-template-columns: minmax(10rem, 15rem) 1fr;
+    grid-template-columns: 1fr minmax(10rem, 15rem);
 
     margin-left: 5vw;
+    gap: 2rem;
+    align-items: stretch;
+}
+.detail-main{ /*box that contains both cover and score and stuff*/
+    display: grid;
+    grid-template-columns: minmax(10rem, 15rem) 1fr;
 }
 
 #detail-title{
     justify-self: center;
 }
-
-dl{
-    margin-left: 2vh;
-}
-dl dd{
-    padding-bottom: 1.5vw;
-}
-dl dt{
-    text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486;
+#detail-cover{
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
 }
 
+dl{     margin-left: 2vh; }
+dl dd{  padding-bottom: 1.5vw; }
+dl dt{  text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486; }
+
+@media(max-width: 70rem){
+    .detail-layout{ grid-template-columns: 1fr; }
+}
+@media(max-width: 40rem){
+    .detail-layout{ grid-template-columns: 1fr;}
+    #detail-cover{ max-width: 12rem;}
+}
 
 /*================== SHELF STUFF ==================*/
 #shelves{
