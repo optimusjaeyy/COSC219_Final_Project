@@ -21,6 +21,10 @@ main {
 :root{
     --currentFocus: #19cabe;
 
+    /*forcards, shelf and maybe somewhere else in the html*/
+    --boxBg: #1423277e;
+    --text: #89b8d8;
+    --linkText: #c1b3f9;
 }
 
 
@@ -244,8 +248,8 @@ body {
 }
 
 .card{
-    background-color: #1423277e;
-    color: #89b8d8;
+    background-color: var(--boxBg);
+    color: var(--text);
     padding: 0.75rem;
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -303,25 +307,31 @@ body {
 
 .detail-layout{
     display: grid;
-    grid-template-columns: 1fr minmax(10rem, 15rem);
+    grid-template-columns: 1fr minmax(20rem, 25rem);
 
     margin-left: 5vw;
     gap: 2rem;
-    align-items: stretch;
+    align-items: start;
 }
 .detail-main{ /*box that contains both cover and score and stuff*/
     display: grid;
     grid-template-columns: minmax(10rem, 15rem) 1fr;
+
+    gap: 2rem;
+    align-items: start;
 }
+
 
 #detail-title{
     justify-self: center;
+    text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486;
 }
 #detail-cover{
     width: 100%;
     height: auto;
     border-radius: 8px;
 }
+
 
 dl{     margin-left: 2vh; }
 dl dd{  padding-bottom: 1.5vw; }
@@ -334,6 +344,52 @@ dl dt{  text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486; }
     .detail-layout{ grid-template-columns: 1fr;}
     #detail-cover{ max-width: 12rem;}
 }
+
+    /*================== PANEL STUFF ==================*/
+    /*for panel (the box that sections main details and ratings) design and text design inside it*/
+    .panel{
+        background-color: var(--boxBg);
+        color: var(--text);
+        padding: 1.25rem;
+        border-radius: 8px;
+        border: 1px solid #ffffff20;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .panel h3, .panel h4{
+        color: var(--linkText);
+        text-shadow: 0 0 5px #6304a1, 0 0 10px #f0dce3, 0 0 15px #6304a1;
+    }
+    .panel dt{ color: var(--linkText); }
+
+    /*these are for the rating and comment interactives*/
+    .panel select, .panel textarea{
+        font-family: 'Geist Pixel', sans-serif;
+        color: #e6eef5;
+        background-color: #0f1a24;
+
+        border: 1px solid var(--text);
+        border-radius: 5px;
+        padding: 0.4rem 0.6rem;
+    }
+    .panel textarea{
+        width: 100%;
+        resize: vertical;
+    }
+    .panel fieldset{
+        border: 1px solid var(--text);
+        border-radius: 8px;
+
+        min-width: 0;
+        padding: 0.75rem 1rem;
+    }
+    .panel input[type="radio"]{ accent-color: var(--currentFocus);}
+    .panel label[for="review-comment"]{
+        display: block;
+        margin-top: 1.2rem;
+        margin-bottom: 0.4rem;
+    }
+    .panel button{ margin-top: 0.75rem;}
+
 
 /*================== SHELF STUFF ==================*/
 #shelves{
