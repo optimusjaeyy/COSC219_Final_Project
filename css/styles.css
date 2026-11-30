@@ -368,10 +368,9 @@ dl{
     width: 100%; 
     max-width: 300px;
 
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.5rem 1rem;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 /*title*/
 dl dt{  
@@ -387,6 +386,9 @@ dl dd{
     padding: 0;
     margin: 0;
     color: var(--text); 
+
+    background: rgba(236, 96, 225, 0.1)
+
 }
 
     @media(max-width: 70rem){
