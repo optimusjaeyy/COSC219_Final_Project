@@ -201,11 +201,11 @@ body {
     background-size: 350%;
     animation: gradientShift 40s linear infinite;
 }
-@keyframes gradientShift{ /*I wanna use this animation thing a lot more ^_^*/
-    0%{ background-position: 0% 50%;}
-    50%{ background-position: 100% 50%;}
-    100%{ background-position: 0% 50%;}
-}
+    @keyframes gradientShift{ /*I wanna use this animation thing a lot more ^_^*/
+        0%{ background-position: 0% 50%;}
+        50%{ background-position: 100% 50%;}
+        100%{ background-position: 0% 50%;}
+    }
 
 /*================== CONTAINERS ==================*/
 /*basis for header & footer*/
@@ -237,15 +237,15 @@ body {
 #results-heading{   margin-bottom: 0.5rem; }
 #status{    margin-top: 0.5rem; }
 
-@media (min-width: 38rem) {
-    #results { grid-template-columns: repeat(3, 1fr); }
-}
-@media (min-width: 58rem) {
-    #results { grid-template-columns: repeat(4, 1fr); }
-}
-@media (min-width: 75rem) {
-    #results { grid-template-columns: repeat(5, 1fr); }
-}
+    @media (min-width: 38rem) {
+        #results { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 58rem) {
+        #results { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 75rem) {
+        #results { grid-template-columns: repeat(5, 1fr); }
+    }
 
 .card{
     background-color: var(--boxBg);
@@ -295,10 +295,10 @@ body {
 
 
 /*================== SMALL SCREENS ==================*/
-@media (max-width: 700px) {
-    .site-header{ flex-direction: column;}
-    .header-scroll, .site-header nav { animation: none; }
-}
+    @media (max-width: 700px) {
+        .site-header{ flex-direction: column;}
+        .header-scroll, .site-header nav { animation: none; }
+    }
 
 /*================== DETAIL STUFF ==================*/
 #detail{ width: 100%;}
@@ -320,7 +320,9 @@ body {
     gap: 2rem;
     align-items: start;
 }
-
+.det-desc{
+    margin: 0.5rem 5rem;
+}
 
 #detail-title{
     justify-self: center;
@@ -337,13 +339,13 @@ dl{     margin-left: 2vh; }
 dl dd{  padding-bottom: 1.5vw; }
 dl dt{  text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486; }
 
-@media(max-width: 70rem){
-    .detail-layout{ grid-template-columns: 1fr; }
-}
-@media(max-width: 40rem){
-    .detail-layout{ grid-template-columns: 1fr;}
-    #detail-cover{ max-width: 12rem;}
-}
+    @media(max-width: 70rem){
+        .detail-layout{ grid-template-columns: 1fr; }
+    }
+    @media(max-width: 40rem){
+        .detail-layout{ grid-template-columns: 1fr;}
+        #detail-cover{ max-width: 12rem;}
+    }
 
     /*================== PANEL STUFF ==================*/
     /*for panel (the box that sections main details and ratings) design and text design inside it*/
@@ -361,7 +363,9 @@ dl dt{  text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486; }
     }
     .panel dt{ color: var(--linkText); }
 
-    /*these are for the rating and comment interactives*/
+
+    /*the stuff below are for the rating and comment interactives*/
+    
     .panel select, .panel textarea{
         font-family: 'Geist Pixel', sans-serif;
         color: #e6eef5;
@@ -390,6 +394,15 @@ dl dt{  text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486; }
     }
     .panel button{ margin-top: 0.75rem;}
 
+        /*on focus stuff for every panel thing above this*/
+
+        .panel select:focus-visible,
+        .panel textarea:focus-visible,
+        .panel input[type="radio"]:focus-visible,
+        .panel button:focus-visible{
+            outline: 3px dotted var(--currentFocus);
+            outline-offset: 2px;
+        }
 
 /*================== SHELF STUFF ==================*/
 #shelves{
