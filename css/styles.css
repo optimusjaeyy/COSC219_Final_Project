@@ -69,28 +69,6 @@ header.site-header{
 }
 
 
-
-/*================== SCROLL ANIMATION ==================*/
-/*references:   https://theosoti.com/blog/scroll-driven-animation/ 
-                https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports
-*/
-
-@supports (animation-timeline: scroll()){
-    @keyframes slide-left   { to {transform: translateX(calc(-1 * clamp(8vw, 12vw, 16vw)));}}
-    @keyframes slide-right  { to {transform: translateX(clamp(8vw, 12vw, 16vw));}}
-
-    .header-scroll{
-        animation: slide-left linear forwards;
-        animation-timeline: scroll(root);
-        animation-range: 0 100px;
-    }
-    .site-header nav{
-        animation: slide-right linear forwards;
-        animation-timeline: scroll(root);
-        animation-range: 0 100px;
-    }
-}
-
 /*================== NAV BAR ==================*/
 
 nav{
