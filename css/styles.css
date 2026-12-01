@@ -28,7 +28,7 @@ main {
 }
 
 
-/*================== HEADERS & SUBHEADERS ==================*/
+/*#region================== HEADERS & SUBHEADERS ==================*/
 header.site-header{
     width: 100%;
     background-color: rgba(0, 0, 0, 0.453);
@@ -67,9 +67,9 @@ header.site-header{
     text-align: center;
     color: #bceddb;
 }
+/*#endregion*/
 
-
-/*================== NAV BAR ==================*/
+/*#region================== NAV BAR ==================*/
 
 nav{
     display: flex;
@@ -101,9 +101,9 @@ nav{
     box-shadow: 0 0 5px #ae38e5, 0 0 15px #f0dce3, 0 0 25px #ae38e5;
     font-weight: bolder;
 }
+/*#endregion*/
 
-
-/*================== SEARCH BAR, FILTER, & SUGGESTIONS ==================*/
+/*#region================== SEARCH BAR, FILTER, & SUGGESTIONS ==================*/
 [id^="search-"]{ /**/
     font-family: 'Geist Pixel', sans-serif;
 }
@@ -133,7 +133,7 @@ nav{
 }
 
 
-    /*================== FILTER STUFF ==================*/
+    /*#region================== FILTER STUFF ==================*/
     [id$="-filter"]{
         font-family: 'Geist Pixel', sans-serif;
     }
@@ -166,8 +166,11 @@ nav{
         box-shadow: 0 0 5px #0cefef, 0 0 15px #dcedf0, 0 0 25px #0cefef;
         font-weight: bolder;
     }
+    /*#endregion*/
 
-/*================== BODY ==================*/
+/*#endregion*/
+
+/*#region================== BODY ==================*/
 
 body {
     font-family: 'Geist Pixel', sans-serif;
@@ -191,7 +194,9 @@ body {
         100%{ background-position: 0% 50%;}
     }
 
-/*================== CONTAINERS ==================*/
+/*#endregion*/    
+
+/*#region================== CONTAINERS ==================*/
 /*basis for header & footer*/
 .container {
     width: 85vw;
@@ -207,9 +212,9 @@ body {
     justify-self: center;
     align-items: center;
 }
+/*#endregion*/
 
-
-/*================== CARD DESIGN ==================*/
+/*#region================== CARD DESIGN ==================*/
 #results{
     display: grid;
     gap: 1rem;
@@ -243,7 +248,7 @@ body {
     align-items: center;
     min-width: 0;
 }
-    /*================== CARD TITLE STUFF ==================*/
+    /*#region================== CARD TITLE STUFF ==================*/
     .card-title{
         font-size: 0.9rem;
 
@@ -270,7 +275,7 @@ body {
         text-decoration: none;
         text-shadow: 0 0 5px #6304a1, 0 0 15px #f0dce3, 0 0 25px #940cef;
     }
-    /*============*/
+    /*#endregion============*/
 
 .card-cover{
     width: 90%;
@@ -278,8 +283,9 @@ body {
     object-fit: cover;
 }
 
+/*#endregion*/
 
-    /*================== SMALL SCREENS ==================*/
+    /*#region================== SMALL SCREENS ==================*/
     @media (max-width: 700px) {
         .site-header{ flex-direction: column; gap: 1rem;}
         #header-text{ font-size: clamp(1.25rem, 6vw, 2rem);}
@@ -304,9 +310,9 @@ body {
             grid-template-columns: repeat(2, 1fr);
         }
     }
+    /*#endregion*/
 
-
-/*================== DETAIL STUFF ==================*/
+/*#region================== DETAIL STUFF ==================*/
 #detail{ width: 100%;}
 
 .detail-info, .detail-side, .detail-main{ min-width: 0; }
@@ -395,7 +401,7 @@ dl dd{
         #detail-cover{ max-width: 12rem;}
     }
 
-    /*================== PANEL STUFF ==================*/
+    /*#region================== PANEL STUFF ==================*/
     /*for panel (the box that sections main details and ratings) design and text design inside it*/
     .panel{
         background-color: var(--boxBg);
@@ -451,9 +457,10 @@ dl dd{
             outline: 3px dotted var(--currentFocus);
             outline-offset: 2px;
         }
+    /*#endregion*/    
+/*#endregion*/
 
-
-/*================== SHELF STUFF ==================*/
+/*#region================== SHELF STUFF ==================*/
 #shelves{
     width: 80%;
     min-width: 0;
@@ -539,7 +546,11 @@ dl dd{
         .shelf-item{ animation: none;}
     }
 
-/*================== FOOTER ==================*/
+    /*#endregion*/
+
+/*#endregion*/
+
+/*#region================== FOOTER ==================*/
 footer{
     width: auto;
     margin-inline: auto;
@@ -559,4 +570,4 @@ footer a{
     text-decoration: none;
     color: #c1b3f9;
 }
-
+/*#endregion*/
