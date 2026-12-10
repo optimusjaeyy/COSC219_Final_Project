@@ -529,7 +529,7 @@ dl dd{
 }
 
 
-    /*================== SHELF ANIMATION STUFF ==================*/
+    /*#region================== SHELF ANIMATION STUFF ==================*/
 
     @supports(animation-timeline: view()){
         @keyframes pop-in{
