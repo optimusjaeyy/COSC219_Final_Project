@@ -57,10 +57,6 @@ js/
 img/              Icons
 ```
 
-# Manga Shelf
-
-## COSC 219 Final Project by Jen Juanich & Reyan Ragual
-
 ---
 
 ## AI Use Declaration
@@ -100,7 +96,3 @@ We split the work by feature, so each of us builds our part end to end
 - Deployment to GitHub Pages and final README
 
 We reviewed each other's commits and pull requests so both of us can explain all of the code.
-
-### Live site: [https://optimusjaeyy.github.io/COSC219_Final_Project/]
-
-### Repository: [https://github.com/optimusjaeyy/COSC219_Final_Project]
