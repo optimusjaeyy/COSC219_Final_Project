@@ -87,6 +87,8 @@ We split the work by feature, so each of us builds our part end to end
 **Reyan Ragual**
 
 - Responsive layout of the page
+- Created, implemented, and finalized CSS
+- Altered HTML code to fit CSS and vice versa
 
 **Shared work (written together)**
 
