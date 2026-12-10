@@ -15,12 +15,14 @@ AniList API. Users can filter by type (country of origin), status and genre, ope
 
 ## Who it is for
 
-Manga, manhwa, and manhua reader who want to keep track of what they are reading, plan to read, or have finished, and leave themselves a comment and rating.
+Manga, manhwa, and manhua readers who want to keep track of what they are reading, plan to read, or have finished, and leave themselves a comment and rating.
 
 ## Features
 
 - **Browse and search** with title suggestions as you type (debounced, so it does not send a request for every keystroke)
 - **Filters** for type (manga / manhwa / manhua), status and genre, with a Reset button
+- **ONLY Safe For Work** titles are shown as NSFW works are blocked using
+  `isAdult = false` in the fetch query written in _api.js_
 - **Load More** pagination
 - **Series detail page** with cover, score, original language, author, status, chapters, genres and description
 - **Shelves** ("Plan to Read", "Reading", "Completed", "Dropped"), chosen on the detail page and listed on the My Shelves page, with a badge on browse cards for saved series
