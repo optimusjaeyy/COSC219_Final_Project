@@ -28,21 +28,21 @@ main {
 }
 
 
-/*================== HEADERS & SUBHEADERS ==================*/
+/*#region================== HEADERS & SUBHEADERS ==================*/
 header.site-header{
-    width: auto;
+    width: 100%;
     background-color: rgba(0, 0, 0, 0.453);
     border-radius: 8px;
 
     margin-bottom: 3rem;
-    margin-inline: auto;
-    padding: 0.5rem 4vw;
+    margin-inline: 0;
+    padding: 1rem 4vw;
 
     align-self: center;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 40vw;
+    gap: 2rem;
 
 }
 
@@ -67,31 +67,9 @@ header.site-header{
     text-align: center;
     color: #bceddb;
 }
+/*#endregion*/
 
-
-
-/*================== SCROLL ANIMATION ==================*/
-/*references:   https://theosoti.com/blog/scroll-driven-animation/ 
-                https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports
-*/
-
-@supports (animation-timeline: scroll()){
-    @keyframes slide-left   { to {transform: translateX(calc(-1 * clamp(8vw, 12vw, 16vw)));}}
-    @keyframes slide-right  { to {transform: translateX(clamp(8vw, 12vw, 16vw));}}
-
-    .header-scroll{
-        animation: slide-left linear forwards;
-        animation-timeline: scroll(root);
-        animation-range: 0 100px;
-    }
-    .site-header nav{
-        animation: slide-right linear forwards;
-        animation-timeline: scroll(root);
-        animation-range: 0 100px;
-    }
-}
-
-/*================== NAV BAR ==================*/
+/*#region================== NAV BAR ==================*/
 
 nav{
     display: flex;
@@ -99,8 +77,8 @@ nav{
     align-items: center;
     gap: 1rem;
     
-    flex-direction: if(media(width < 700px):column;else:row);
-    flex-wrap: if(media(width < 700px):wrap;else:nowrap);
+    flex-direction: row;
+    flex-wrap: nowrap;
 }
 
 .nav-link {
@@ -123,9 +101,9 @@ nav{
     box-shadow: 0 0 5px #ae38e5, 0 0 15px #f0dce3, 0 0 25px #ae38e5;
     font-weight: bolder;
 }
+/*#endregion*/
 
-
-/*================== SEARCH BAR, FILTER, & SUGGESTIONS ==================*/
+/*#region================== SEARCH BAR, FILTER, & SUGGESTIONS ==================*/
 [id^="search-"]{ /**/
     font-family: 'Geist Pixel', sans-serif;
 }
@@ -135,6 +113,7 @@ nav{
 
     height: 1.8rem;
     width: 40vw;
+    max-width: 40vw;
     margin: 0.5rem 0;
 }
 #search-input:focus{
@@ -154,14 +133,13 @@ nav{
 }
 
 
-    /*================== FILTER STUFF ==================*/
+    /*#region================== FILTER STUFF ==================*/
     [id$="-filter"]{
         font-family: 'Geist Pixel', sans-serif;
     }
     #filter-toggle{
         background-color: transparent;
         border-color: transparent;
-        padding: 0 0.2rem;
     }
     #filter-toggle:hover{
         box-shadow: 0 0 5px var(--currentFocus), 0 0 15px #88f1f3, 0 0 25px var(--currentFocus);
@@ -188,8 +166,11 @@ nav{
         box-shadow: 0 0 5px #0cefef, 0 0 15px #dcedf0, 0 0 25px #0cefef;
         font-weight: bolder;
     }
+    /*#endregion*/
 
-/*================== BODY ==================*/
+/*#endregion*/
+
+/*#region================== BODY ==================*/
 
 body {
     font-family: 'Geist Pixel', sans-serif;
@@ -197,7 +178,7 @@ body {
     font-size: 1em;
     color: #d1a1e2;
     line-height: 1.6;
-    margin: 0 2rem;
+    margin: 0 1rem;
     align-self: center;
     justify-self: center;
 
@@ -213,7 +194,9 @@ body {
         100%{ background-position: 0% 50%;}
     }
 
-/*================== CONTAINERS ==================*/
+/*#endregion*/    
+
+/*#region================== CONTAINERS ==================*/
 /*basis for header & footer*/
 .container {
     width: 85vw;
@@ -229,23 +212,20 @@ body {
     justify-self: center;
     align-items: center;
 }
+/*#endregion*/
 
-
-/*================== CARD DESIGN ==================*/
+/*#region================== CARD DESIGN ==================*/
 #results{
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(2, minmax(16rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0,1fr));
     list-style: none;
     padding: 0;
     margin: 0;
 }
 #results-heading{   margin-bottom: 0.5rem; }
-#status{    margin-top: 0.5rem; }
+#status{    margin-top: 0.25rem; }
 
-    @media (min-width: 38rem) {
-        #results { grid-template-columns: repeat(3, 1fr); }
-    }
     @media (min-width: 58rem) {
         #results { grid-template-columns: repeat(4, 1fr); }
     }
@@ -266,13 +246,16 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-width: 0;
 }
-    /*================== CARD TITLE STUFF ==================*/
+    /*#region================== CARD TITLE STUFF ==================*/
     .card-title{
         font-size: 0.9rem;
 
         text-align: center;
         text-shadow: 0 0 5px #6304a1, 0 0 10px #f0dce3,  0 0 15px #6304a1;
+
+        max-width: 100%;
     }
     .card-title a{
         min-height: 3em;
@@ -285,13 +268,14 @@ body {
         line-clamp: 3;
         -webkit-line-clamp: 3;
         overflow: hidden; /*hidden with an ellipses*/
+        word-break: break-word;
     }
     .card-title a:hover{
         color: #e1dcf1;
         text-decoration: none;
         text-shadow: 0 0 5px #6304a1, 0 0 15px #f0dce3, 0 0 25px #940cef;
     }
-    /*============*/
+    /*#endregion============*/
 
 .card-cover{
     width: 90%;
@@ -299,34 +283,60 @@ body {
     object-fit: cover;
 }
 
+/*#endregion*/
 
-/*================== SMALL SCREENS ==================*/
+    /*#region================== SMALL SCREENS ==================*/
     @media (max-width: 700px) {
         .site-header{ flex-direction: column; gap: 1rem;}
-        .header-scroll, .site-header nav { animation: none; }
+        #header-text{ font-size: clamp(1.25rem, 6vw, 2rem);}
+        nav { flex-direction: column; flex-wrap: wrap;}
+
+        main{ padding: 0.5rem;}
+
+        .card{ min-width:0; width: 100%; max-width: 100%;}
+        .card-cover{ width: 100%; max-width: 15rem;}
+        .card-title a{ font-size: 0.85rem;}
+
+        .detail-layout{ grid-template-columns: 1fr; }
+
     }
 
-/*================== DETAIL STUFF ==================*/
+    @media(max-width: 400px){
+        body{ margin: 0 1rem;}
+        #search-input{ width: 80vw;}
+        header.site-header, footer{ gap: 1rem;}
+
+        #results{
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    /*#endregion*/
+
+/*#region================== DETAIL STUFF ==================*/
 #detail{ width: 100%;}
 
 .detail-info, .detail-side, .detail-main{ min-width: 0; }
 
 .detail-layout{
     display: grid;
-    grid-template-columns: 1fr minmax(20rem, 25rem);
+    grid-template-columns: 1fr 1fr;
 
-    gap: 2rem;
+    gap: 1.5rem;
     align-items: start;
 }
 .detail-main{ /*box that contains both cover and score and stuff*/
-    display: grid;
-    grid-template-columns: minmax(10rem, 15rem) 1fr;
+    display: flex;
+    flex-direction: column;
 
-    gap: 2rem;
-    align-items: start;
+    gap: 1rem;
+    align-items: center;
 }
 .det-desc{
-    margin: 0.5rem 3rem;
+    margin: 2rem 0.5rem;
+}
+.det-desc h3{
+    color: var(--linkText);
+    text-shadow: 0 0 5px #6304a1, 0 0 10px #f0dce3, 0 0 15px #6304a1;
 }
 
 #detail-title{
@@ -338,24 +348,60 @@ body {
 }
 #detail-cover{
     width: 100%;
+    max-width: 220px;
     height: auto;
+}
+#detail-description{
+    background: rgba(0, 0, 0, 0.453);
+
+    line-height: 1.8;
+    text-align: justify;
+
+    padding: 1rem;
+
+    max-width: 100%;
+    display: block;
     border-radius: 8px;
+    border-left: 3px solid var(--currentFocus);
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+
 }
 
+dl{     
+    margin: 0;
+    width: 100%; 
+    max-width: 300px;
 
-dl{     margin-left: 2vh; }
-dl dd{  padding-bottom: 1.5vw; }
-dl dt{  text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486; }
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+/*title*/
+dl dt{  
+    font-weight: bold;
+    color: var(--linkText);
+    text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486; 
+
+    white-space: nowrap;
+    margin: 0;
+}
+
+dl dd{  
+    padding: 0;
+    margin: 0;
+    color: var(--text); 
+
+    background: rgba(236, 96, 225, 0.1)
+
+}
 
     @media(max-width: 70rem){
         .detail-layout{ grid-template-columns: 1fr; }
-    }
-    @media(max-width: 40rem){
-        .detail-layout{ grid-template-columns: 1fr;}
         #detail-cover{ max-width: 12rem;}
     }
 
-    /*================== PANEL STUFF ==================*/
+    /*#region================== PANEL STUFF ==================*/
     /*for panel (the box that sections main details and ratings) design and text design inside it*/
     .panel{
         background-color: var(--boxBg);
@@ -411,8 +457,10 @@ dl dt{  text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486; }
             outline: 3px dotted var(--currentFocus);
             outline-offset: 2px;
         }
+    /*#endregion*/    
+/*#endregion*/
 
-/*================== SHELF STUFF ==================*/
+/*#region================== SHELF STUFF ==================*/
 #shelves{
     width: 80%;
     min-width: 0;
@@ -498,7 +546,11 @@ dl dt{  text-shadow: 0 0 5px #360486, 0 0 10px #e0c2f3, 0 0 15px #360486; }
         .shelf-item{ animation: none;}
     }
 
-/*================== FOOTER ==================*/
+    /*#endregion*/
+
+/*#endregion*/
+
+/*#region================== FOOTER ==================*/
 footer{
     width: auto;
     margin-inline: auto;
@@ -511,11 +563,11 @@ footer{
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 40vw;
+    gap: 2rem;
 }
 footer a{
     min-height: 3em;
     text-decoration: none;
     color: #c1b3f9;
 }
-
+/*#endregion*/
